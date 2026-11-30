@@ -11,24 +11,23 @@ require_once __DIR__ . '/env_loader.php';
 loadEnv(__DIR__ . '/.env');
 
 // -------------------------------------------------------------
-// ENFORCE HTTPS ON CUSTOM DOMAIN
+// ENFORCE ENTERPRISE DOMAIN & HTTPS (ELIMINATE LOCALHOST)
 // -------------------------------------------------------------
-if (filter_var(env('FORCE_HTTPS', false), FILTER_VALIDATE_BOOLEAN)) {
+if (php_sapi_name() !== 'cli' && filter_var(env('FORCE_HTTPS', true), FILTER_VALIDATE_BOOLEAN)) {
     $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || 
                 (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443) ||
                 (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
                 
     $host = $_SERVER['HTTP_HOST'] ?? '';
+    $clean_host = strtolower(explode(':', $host)[0]);
     
-    // Automatically redirect HTTP to HTTPS when accessing via enterprise domain
-    if (!$is_https && !empty($host) && in_array(strtolower(explode(':', $host)[0]), [
-        'iam.secure-defense.internal',
-        'auth.enterprise-soc.local'
-    ], true)) {
-        $clean_host = explode(':', $host)[0];
-        $redirect = "https://{$clean_host}" . ($_SERVER['REQUEST_URI'] ?? '/');
-        header("Location: {$redirect}", true, 301);
-        exit();
+    // Automatically redirect localhost, 127.0.0.1, or plain HTTP to https://iam.secure-defense.internal
+    if (!$is_https || in_array($clean_host, ['localhost', '127.0.0.1'], true) || $clean_host !== 'iam.secure-defense.internal') {
+        if (!empty($host)) {
+            $uri = $_SERVER['REQUEST_URI'] ?? '/';
+            header("Location: https://iam.secure-defense.internal{$uri}", true, 301);
+            exit();
+        }
     }
 }
 

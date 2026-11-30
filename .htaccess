@@ -6,11 +6,10 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Enforce HTTPS redirect across all endpoints
-    RewriteCond %{HTTPS} off
-    RewriteCond %{HTTP_HOST} ^iam\.secure-defense\.internal [NC,OR]
-    RewriteCond %{HTTP_HOST} ^auth\.enterprise-soc\.local [NC]
-    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # Enforce custom domain & HTTPS redirect (eliminate localhost & plain HTTP)
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteRule ^(.*)$ https://iam.secure-defense.internal/$1 [L,R=301]
 </IfModule>
 
 # Block direct access to hidden files, environment configs, and database artifacts
