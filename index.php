@@ -207,7 +207,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="absolute inset-y-0 left-0 w-10 flex items-center justify-center pointer-events-none text-slate-400">
                             <i class="fa-regular fa-envelope text-xs"></i>
                         </div>
-                        <input type="email" id="loginEmail" name="email" style="padding-left: 2.5rem !important; padding-right: 1rem !important;" class="w-full py-2.5 rounded-md text-xs bg-[#0d1117] border border-[#30363d] text-white placeholder:text-slate-500 focus:outline-none focus:border-[#2f81f7] transition" placeholder="john.njoroge@starnet.com" required autocomplete="username">
+                        <input type="email" id="loginEmail" name="email" style="padding-left: 2.5rem !important; padding-right: 1rem !important;" class="w-full py-2.5 rounded-md text-xs bg-[#0d1117] border border-[#30363d] text-white placeholder:text-slate-500 focus:outline-none focus:border-[#2f81f7] transition" placeholder="Enter your email" required autocomplete="username">
                     </div>
                 </div>
                 
@@ -232,34 +232,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
             </form>
-            
-            <!-- Quick Test Account Helper -->
-            <div class="mt-6 pt-4 border-t border-[#30363d]">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-[11px] font-medium text-slate-400">Quick Fill Demo Accounts:</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="setDemo('john.njoroge@starnet.com', 'password123')" class="px-2.5 py-1.5 rounded-md bg-[#0d1117]/80 hover:bg-[#21262d] text-slate-300 hover:text-white border border-[#30363d] text-center text-xs font-medium transition shadow-xs">
-                        Admin
-                    </button>
-                    <button type="button" onclick="setDemo('Nderitupaul@Starnet.com', 'password123')" class="px-2.5 py-1.5 rounded-md bg-[#0d1117]/80 hover:bg-[#21262d] text-slate-300 hover:text-white border border-[#30363d] text-center text-xs font-medium transition shadow-xs">
-                        Auditor
-                    </button>
-                    <button type="button" onclick="setDemo('wambuijessica@Starnet.com', 'password123')" class="px-2.5 py-1.5 rounded-md bg-[#0d1117]/80 hover:bg-[#21262d] text-slate-300 hover:text-white border border-[#30363d] text-center text-xs font-medium transition shadow-xs">
-                        Staff
-                    </button>
-                </div>
-            </div>
 
         </div>
     </div>
 
     <script>
-        function setDemo(email, pass) {
-            document.getElementById('loginEmail').value = email;
-            document.getElementById('loginPass').value = pass;
-        }
-
         function togglePasswordVisibility() {
             const passInput = document.getElementById('loginPass');
             const icon = document.getElementById('passwordToggleIcon');
