@@ -165,18 +165,19 @@ Tables 5.2 through 5.7 detail the comprehensive physical data dictionary definin
 
 | Column Name | Physical Data Type | Nullable | Key | Default Value | Engineering Description |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| `user_id` | `INT(11) UNSIGNED` | No | PK | `AUTO_INCREMENT` | Unique surrogate identifier for enterprise identity. |
-| `email` | `VARCHAR(191)` | No | UK | None | Corporate email address; serves as primary login credential. |
+| `user_id` | `INT(11)` | No | PK | `AUTO_INCREMENT` | Unique surrogate identifier for enterprise identity. |
+| `first_name` | `VARCHAR(50)` | No | None | None | Employee legal given first name for audit and greeting. |
+| `last_name` | `VARCHAR(50)` | No | None | None | Employee legal surname for formal identification. |
+| `department` | `VARCHAR(100)` | No | None | `'General Operations'` | Enterprise functional department (e.g., SOC, Audit, Ops). |
+| `job_title` | `VARCHAR(100)` | No | None | `'Staff Analyst'` | Organizational corporate job title. |
+| `role` | `VARCHAR(50)` | No | None | `'Staff'` | Functional role descriptor (`Admin`, `Auditor`, `Staff`). |
+| `security_clearance`| `VARCHAR(20)` | No | None | `'Tier 1'` | Hierarchical clearance tier classification (`Tier 1`, `Tier 2`, `Tier 3`). |
+| `email` | `VARCHAR(100)` | No | UK | None | Corporate email address; serves as primary login credential. |
 | `password_hash`| `VARCHAR(255)` | No | None | None | 60-character Bcrypt cryptographic hash string (cost 12). |
-| `mfa_secret` | `VARCHAR(64)` | Yes | None | `NULL` | Base32-encoded 160-bit symmetric secret key for RFC 6238 TOTP. |
-| `mfa_enabled` | `TINYINT(1)` | No | None | `1` | Boolean flag indicating whether TOTP verification is enforced. |
-| `role_id` | `INT(11) UNSIGNED` | No | FK | `3` (Staff) | Foreign key referencing authorized role in `roles` table. |
-| `clearance_level`| `VARCHAR(32)` | No | None | `'Tier 1'` | Hierarchical clearance classification (`Tier 1`, `Tier 2`, `Tier 3`). |
-| `full_name` | `VARCHAR(128)` | No | None | None | Official employee legal full name for audit and greeting. |
-| `department` | `VARCHAR(64)` | No | None | `'General'` | Enterprise functional department (e.g., SOC, Audit, Ops). |
-| `is_active` | `TINYINT(1)` | No | None | `1` | Boolean operational status flag; set to `0` during suspension. |
+| `mfa_secret` | `VARCHAR(255)` | Yes | None | `NULL` | Base32-encoded 160-bit symmetric secret key for RFC 6238 TOTP. |
+| `role_id` | `INT(11)` | Yes | FK | `NULL` | Foreign key referencing authorized role in `roles` table. |
+| `is_active` | `TINYINT(1)` | Yes | None | `1` | Operational status flag; set to `0` during account suspension. |
 | `created_at` | `TIMESTAMP` | No | None | `CURRENT_TIMESTAMP` | System record creation timestamp. |
-| `updated_at` | `TIMESTAMP` | No | None | `CURRENT_TIMESTAMP ON UPDATE` | Record last modification timestamp. |
 
 **Table 5.3: Physical Data Dictionary: `roles` Table**
 

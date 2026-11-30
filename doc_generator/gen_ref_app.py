@@ -11,31 +11,31 @@ def get_references_and_appendices_markdown():
 
 # REFERENCES
 
-- American National Standards Institute (ANSI) & International Committee for Information Technology Standards (INCITS), 2004. *Information Technology - Role Based Access Control*. ANSI/INCITS 359-2004. New York: ANSI.
-- Anderson, R., 2020. *Security Engineering: A Guide to Building Dependable Distributed Systems*. 3rd ed. Indianapolis: John Wiley & Sons.
-- Barker, E., 2020. *Recommendation for Key Management: Part 1 – General*. NIST Special Publication 800-57 Part 1, Revision 5. Gaithersburg: National Institute of Standards and Technology.
-- Bell, D.E. and LaPadula, L.J., 1976. *Secure Computer System: Unified Exposition and Multics Interpretation*. Technical Report ESD-TR-75-306. Bedford: MITRE Corporation.
-- Dierks, T. and Rescorla, E., 2008. *The Transport Layer Security (TLS) Protocol Version 1.2*. RFC 5246. Reston: Internet Engineering Task Force (IETF).
-- Ferraiolo, D.F. and Kuhn, D.R., 1992. Role-Based Access Controls. In: *Proceedings of the 15th National Computer Security Conference*. Baltimore, MD, USA, 13-16 October 1992, pp. 554-563.
-- Ferraiolo, D.F., Sandhu, R., Gavrila, S., Kuhn, D.R. and Chandramouli, R., 2001. Proposed NIST Standard for Role-Based Access Control. *ACM Transactions on Information and System Security (TISSEC)*, 4(3), pp. 224-274.
-- Government of Kenya, 2019. *The Data Protection Act, 2019*. Kenya Gazette Supplement No. 181 (Acts No. 24). Nairobi: Government Printer.
-- Grassi, P.A., Garcia, M.E. and Fenton, J.L., 2017. *Digital Identity Guidelines: Authentication and Lifecycle Management*. NIST Special Publication 800-63B. Gaithersburg: National Institute of Standards and Technology.
-- International Organization for Standardization (ISO) & International Electrotechnical Commission (IEC), 2022. *Information security, cybersecurity and privacy protection — Information security management systems — Requirements*. ISO/IEC 27001:2022. Geneva: ISO.
-- Josefsson, S., 2006. *The Base16, Base32, and Base64 Data Encodings*. RFC 4648. Reston: Internet Engineering Task Force (IETF).
-- Krawczyk, H., Bellare, M. and Canetti, R., 1997. *HMAC: Keyed-Hashing for Message Authentication*. RFC 2104. Reston: Internet Engineering Task Force (IETF).
-- Martin, J., 1991. *Rapid Application Development*. New York: Macmillan Publishing Co.
-- M'Raihi, D., Bellare, M., Hoornaert, F., Naccache, D. and Ranen, O., 2005. *HOTP: An HMAC-Based One-Time Password Algorithm*. RFC 4226. Reston: Internet Engineering Task Force (IETF).
-- M'Raihi, D., Machani, S., Pei, M. and Rydell, J., 2011. *TOTP: Time-Based One-Time Password Algorithm*. RFC 6238. Reston: Internet Engineering Task Force (IETF).
-- Open Web Application Security Project (OWASP), 2021. *OWASP Top 10: 2021 – The Ten Most Critical Web Application Security Risks*. Available at: <https://owasp.org/Top10/> [Accessed 15 October 2026].
-- Provos, N. and Mazières, D., 1999. A Future-Adaptable Password Scheme. In: *Proceedings of the FREENIX Track: 1999 USENIX Annual Technical Conference*. Monterey, CA, USA, 6-11 June 1999, pp. 81-91.
-- Rescorla, E., 2018. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 8446. Reston: Internet Engineering Task Force (IETF).
-- Rose, S., Borchert, O., Mitchell, S. and Connelly, S., 2020. *Zero Trust Architecture*. NIST Special Publication 800-207. Gaithersburg: National Institute of Standards and Technology.
-- Sandhu, R.S., Coyne, E.J., Feinstein, H.L. and Youman, C.E., 1996. Role-Based Access Control Models. *IEEE Computer*, 29(2), pp. 38-47.
-- Schneier, B., 2015. *Applied Cryptography: Protocols, Algorithms, and Source Code in C*. 20th Anniversary ed. Indianapolis: John Wiley & Sons.
-- Stallings, W., 2022. *Cryptography and Network Security: Principles and Practice*. 8th ed. Harlow: Pearson Education.
-- Starnet Technologies, 2025. *Internal Information Security Architecture and Access Governance Policy*. Document Ref: ST-SEC-POL-2025-V3. Nairobi: Starnet Technologies Press.
-- Whitman, M.E. and Mattord, H.J., 2021. *Principles of Information Security*. 7th ed. Boston: Cengage Learning.
-- World Wide Web Consortium (W3C), 2021. *Web Authentication: An API for accessing Public Key Credentials Level 2 (WebAuthn)*. W3C Recommendation. Available at: <https://www.w3.org/TR/webauthn-2/> [Accessed 20 October 2026].
+- American National Standards Institute & International Committee for Information Technology Standards. (2004). *Information Technology - Role Based Access Control* (ANSI/INCITS 359-2004). New York: ANSI.
+- Anderson, R. (2020). *Security Engineering: A Guide to Building Dependable Distributed Systems* (3rd ed.). Indianapolis, IN: John Wiley & Sons.
+- Barker, E. (2020). *Recommendation for Key Management: Part 1 – General* (NIST Special Publication 800-57 Part 1, Rev. 5). Gaithersburg, MD: National Institute of Standards and Technology.
+- Bell, D. E., & LaPadula, L. J. (1976). *Secure Computer System: Unified Exposition and Multics Interpretation* (Technical Report ESD-TR-75-306). Bedford, MA: MITRE Corporation.
+- Dierks, T., & Rescorla, E. (2008). *The Transport Layer Security (TLS) Protocol Version 1.2* (RFC 5246). Internet Engineering Task Force (IETF).
+- Ferraiolo, D. F., & Kuhn, D. R. (1992). Role-Based Access Controls. In *Proceedings of the 15th National Computer Security Conference* (pp. 554–563). Baltimore, MD.
+- Ferraiolo, D. F., Sandhu, R., Gavrila, S., Kuhn, D. R., & Chandramouli, R. (2001). Proposed NIST Standard for Role-Based Access Control. *ACM Transactions on Information and System Security (TISSEC)*, 4(3), 224–274. https://doi.org/10.1145/501978.501980
+- Government of Kenya. (2019). *The Data Protection Act, 2019* (Kenya Gazette Supplement No. 181, Acts No. 24). Nairobi: Government Printer.
+- Grassi, P. A., Garcia, M. E., & Fenton, J. L. (2017). *Digital Identity Guidelines: Authentication and Lifecycle Management* (NIST Special Publication 800-63B). Gaithersburg, MD: National Institute of Standards and Technology.
+- International Organization for Standardization & International Electrotechnical Commission. (2022). *Information security, cybersecurity and privacy protection — Information security management systems — Requirements* (ISO/IEC 27001:2022). Geneva: ISO.
+- Josefsson, S. (2006). *The Base16, Base32, and Base64 Data Encodings* (RFC 4648). Internet Engineering Task Force (IETF).
+- Krawczyk, H., Bellare, M., & Canetti, R. (1997). *HMAC: Keyed-Hashing for Message Authentication* (RFC 2104). Internet Engineering Task Force (IETF).
+- Martin, J. (1991). *Rapid Application Development*. New York, NY: Macmillan Publishing Co.
+- M'Raihi, D., Bellare, M., Hoornaert, F., Naccache, D., & Ranen, O. (2005). *HOTP: An HMAC-Based One-Time Password Algorithm* (RFC 4226). Internet Engineering Task Force (IETF).
+- M'Raihi, D., Machani, S., Pei, M., & Rydell, J. (2011). *TOTP: Time-Based One-Time Password Algorithm* (RFC 6238). Internet Engineering Task Force (IETF).
+- Open Web Application Security Project. (2021). *OWASP Top 10: 2021 – The Ten Most Critical Web Application Security Risks*. OWASP Foundation. https://owasp.org/Top10/
+- Provos, N., & Mazières, D. (1999). A Future-Adaptable Password Scheme. In *Proceedings of the FREENIX Track: 1999 USENIX Annual Technical Conference* (pp. 81–91). Monterey, CA: USENIX Association.
+- Rescorla, E. (2018). *The Transport Layer Security (TLS) Protocol Version 1.3* (RFC 8446). Internet Engineering Task Force (IETF).
+- Rose, S., Borchert, O., Mitchell, S., & Connelly, S. (2020). *Zero Trust Architecture* (NIST Special Publication 800-207). Gaithersburg, MD: National Institute of Standards and Technology.
+- Sandhu, R. S., Coyne, E. J., Feinstein, H. L., & Youman, C. E. (1996). Role-Based Access Control Models. *IEEE Computer*, 29(2), 38–47. https://doi.org/10.1109/2.485845
+- Schneier, B. (2015). *Applied Cryptography: Protocols, Algorithms, and Source Code in C* (20th Anniversary ed.). Indianapolis, IN: John Wiley & Sons.
+- Stallings, W. (2022). *Cryptography and Network Security: Principles and Practice* (8th ed.). Harlow: Pearson Education.
+- Starnet Technologies. (2025). *Internal Information Security Architecture and Access Governance Policy* (Document Ref: ST-SEC-POL-2025-V3). Nairobi: Starnet Technologies Press.
+- Whitman, M. E., & Mattord, H. J. (2021). *Principles of Information Security* (7th ed.). Boston, MA: Cengage Learning.
+- World Wide Web Consortium. (2021). *Web Authentication: An API for accessing Public Key Credentials Level 2 (WebAuthn)*. W3C Recommendation. https://www.w3.org/TR/webauthn-2/
 
 ---
 <div style="page-break-after: always;"></div>
