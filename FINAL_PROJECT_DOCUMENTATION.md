@@ -11,7 +11,11 @@ This project is submitted in partial fulfilment of requirement for the Mount Ken
 
 NOVEMBER, 2026
 
-DECLARATION
+
+---
+<div style="page-break-after: always;"></div>
+
+# DECLARATION
 I hereby declare that this project report is based on my original work except for citations and quotations which have been duly acknowledged. I also declare that it has not been previously and concurrently submitted for any other degree or award at Mount Kenya University.
 
 Name: GACHANJA JOHN NJOROGE
@@ -26,20 +30,36 @@ Name: Lecturer Ndinda
 
 Signature: ____________________________________          Date: ________________________
 
-DEDICATION
+
+---
+<div style="page-break-after: always;"></div>
+
+# DEDICATION
 Specially dedicated to the Almighty God for wisdom and strength, and to my beloved family for their unwavering moral and financial support throughout my academic journey.
 
-ACKNOWLEDGEMENTS
+
+---
+<div style="page-break-after: always;"></div>
+
+# ACKNOWLEDGEMENTS
 I would like to thank everyone who contributed to the successful completion of this project. I express my sincere gratitude to my project supervisor, Lecturer Ndinda, for her invaluable advice, architectural guidance, and patience throughout the development and documentation of this research. In addition, I extend heartfelt appreciation to my loving parents, family members, and fellow students at Mount Kenya University who offered encouragement and peer feedback, as well as the technical team at Starnet Technologies for providing operational insights during requirements analysis.
 
-ABSTRACT
+
+---
+<div style="page-break-after: always;"></div>
+
+# ABSTRACT
 The proliferation of credential harvesting, brute-force attacks, and unauthorized privilege escalation rendered traditional single-factor perimeter authentication insufficient for modern enterprise networks. Organizations increasingly operated under an assumed-breach paradigm where internal network boundaries alone could not guarantee data security. This project presented the design, implementation, security hardening, and empirical validation of an on-premise Secure Role-Based Identity and Access Management (IAM) System developed to resolve access governance vulnerabilities identified at Starnet Technologies.
 
 The project followed the Rapid Application Development (RAD) methodology, progressing through Requirements Planning, User Design, Construction, and Verification Cutover. The system enforced layered Zero-Trust security controls: primary password authentication protected via Bcrypt adaptive hashing (cost factor 12); mandatory secondary out-of-band Time-Based One-Time Password (TOTP) verification compliant with RFC 6238 and RFC 4226 using HMAC-SHA1 across 30-second sliding temporal windows; deterministic Role-Based Access Control (RBAC) enforcing the Principle of Least Privilege across Administrator, Auditor, and Staff clearance tiers; real-time heuristic behavioral risk scoring; and an administrative Emergency Lockdown controller capable of instantaneous global session revocation.
 
 Hardened over TLS 1.3 with intranet domain isolation (iam.secure-defense.internal) and least-privilege database provisioning (iam_db_user), the portal achieved a 100% pass rate across a 7-point automated verification suite, sub-120ms core transaction latency, and full resilience against OWASP Top 10 injection and session hijacking attacks while aligning with the Kenya Data Protection Act (2019) and NIST SP 800-207.
 
-TABLE OF CONTENTS
+
+---
+<div style="page-break-after: always;"></div>
+
+# TABLE OF CONTENTS
 DECLARATION .................................................. ii
 DEDICATION .................................................. iii
 ACKNOWLEDGEMENTS .................................................. iv
@@ -104,7 +124,11 @@ APPENDICES .................................................. 38
    Appendix D: Core System Program Listings .................................................. 42
    Appendix E: Technical Deployment and User Administration Manual .................................................. 46
 
-LIST OF TABLES
+
+---
+<div style="page-break-after: always;"></div>
+
+# LIST OF TABLES
 Table 1.1: Project Risk Assessment and Mitigation Matrix
 Table 1.2: Project Budget and Resource Requirements (Total: KES 7,500)
 Table 2.1: Comparative Analysis of Enterprise IAM Solutions
@@ -144,7 +168,11 @@ Figure 6.1: Architectural Integration of Core Application Subsystems
 Figure A.1: Starnet Technologies Organizational and IT Governance Hierarchy
 Figure B.1: Project Activity Network Diagram Showing Critical Path
 
-LIST OF ABBREVIATIONS
+
+---
+<div style="page-break-after: always;"></div>
+
+# LIST OF ABBREVIATIONS
 | Abbreviation | Full Term | Abbreviation | Full Term |
 | :--- | :--- | :--- | :--- |
 | 2FA | Two-Factor Authentication | ACL | Access Control List |
@@ -166,7 +194,11 @@ LIST OF ABBREVIATIONS
 | TOTP | Time-Based One-Time Password (RFC 6238) | UML | Unified Modeling Language |
 | WBS | Work Breakdown Structure | XSS | Cross-Site Scripting |
 
-CHAPTER ONE: INTRODUCTION
+
+---
+<div style="page-break-after: always;"></div>
+
+# CHAPTER ONE: INTRODUCTION
 
 1.1 Introduction and Background of the Study
 Enterprise cybersecurity shifted from perimeter network defense toward identity-centric governance. Historically, organizations relied on firewalls and trusted internal networks where workstations received implicit trust. However, remote operations and credential-harvesting attacks dismantled perimeter security assumptions, as roughly 80% of organizational breaches originated from compromised credentials or privilege abuse.
@@ -217,7 +249,11 @@ Table 1.2: Project Budget and Resource Requirements (Total: KES 7,500)
 1.8 Project Schedule
 The 12-week project spanned four phases: Phase 1 Planning & Literature Review (Weeks 1–3), Phase 2 System Analysis & Design (Weeks 4–6), Phase 3 Construction & Hardening (Weeks 7–10), and Phase 4 Testing & Documentation (Weeks 11–12). Detailed Gantt and Critical Path Network diagrams appear in Appendix B.
 
-CHAPTER TWO: LITERATURE REVIEW
+
+---
+<div style="page-break-after: always;"></div>
+
+# CHAPTER TWO: LITERATURE REVIEW
 
 2.1 Theoretical Foundations of Identity and Access Management
 Identity and Access Management (IAM) operationalized the classical AAA security framework: Authentication (verifying claimed identity), Authorization (enforcing permitted operations based on policy), and Accounting/Auditing (recording immutable forensic logs). Enterprise identity governance evolved from mainframe Access Control Lists (ACLs), to isolated per-application credential silos, to federated directories such as LDAP and Active Directory. While federated Single Sign-On (SSO) reduced password fatigue, it maintained implicit trust once a user crossed the network perimeter. Modern cybersecurity literature (Anderson, 2020; Stallings, 2022) critically established that static perimeters no longer existed, positioning verified digital identity as the primary security boundary.
@@ -253,15 +289,23 @@ The conceptual framework linked independent system controls (Bcrypt authenticati
 
 
 
+<div align="center">
+
 ![Figure 2.1: Conceptual Framework of the Zero-Trust IAM System](figures/figure_2_1.png)
 
 *Figure 2.1: Conceptual Framework of the Zero-Trust IAM System*
+
+</div>
 
 
 
 Figure 2.1: Conceptual Framework of the Zero-Trust IAM System
 
-CHAPTER THREE: METHODOLOGY
+
+---
+<div style="page-break-after: always;"></div>
+
+# CHAPTER THREE: METHODOLOGY
 
 3.1 Software Development Methodology: Rapid Application Development (RAD)
 This project adopted James Martin's Rapid Application Development (RAD) methodology (Martin, 1991) to guide system analysis, cryptographic construction, security hardening, and empirical validation. RAD prioritized iterative prototyping, continuous stakeholder feedback, and modular assembly over rigid sequential documentation phases.
@@ -315,7 +359,11 @@ Table 3.3: Three-Year Financial Cost-Benefit Projection (100-User Baseline)
 | Maintenance & Local Hosting | KES 450,000 | KES 180,000 (Internal Server) | KES 270,000 |
 | **TOTAL 3-YEAR COST** | **KES 4,572,700** | **KES 187,500** | **KES 4,385,200 (95.9%)** |
 
-CHAPTER FOUR: SYSTEM ANALYSIS AND REQUIREMENT MODELING
+
+---
+<div style="page-break-after: always;"></div>
+
+# CHAPTER FOUR: SYSTEM ANALYSIS AND REQUIREMENT MODELING
 
 4.1 Description of the Current Legacy System
 Architectural inspection of Starnet Technologies' existing authentication workflow revealed a fragmented, single-factor perimeter model. Employees accessed internal corporate modules by submitting a username and password over unhardened local HTTP endpoints. The backend script queried a single flat users table where permissions were stored as comma-delimited text strings rather than normalized relational entities.
@@ -324,9 +372,13 @@ Once a password matched, the legacy system issued a long-lived session cookie wi
 
 
 
+<div align="center">
+
 ![Figure 4.1: System Flowchart of Legacy Authentication Workflow](figures/figure_4_1.png)
 
 *Figure 4.1: System Flowchart of Legacy Authentication Workflow*
+
+</div>
 
 
 
@@ -382,9 +434,13 @@ Use case modeling defined the interactions between primary human actors (System 
 
 
 
+<div align="center">
+
 ![Figure 4.2: Complete System Use Case Diagram](figures/figure_4_2.png)
 
 *Figure 4.2: Complete System Use Case Diagram*
+
+</div>
 
 
 
@@ -431,9 +487,13 @@ Data Flow Diagrams (DFDs) mapped how identity credentials, TOTP passcodes, polic
 
 
 
+<div align="center">
+
 ![Figure 4.3: Context Diagram (DFD Level 0)](figures/figure_4_3.png)
 
 *Figure 4.3: Context Diagram (DFD Level 0)*
+
+</div>
 
 
 
@@ -443,9 +503,13 @@ At Level 1 decomposition (Figure 4.4), the portal was partitioned into six core 
 
 
 
+<div align="center">
+
 ![Figure 4.4: Detailed Data Flow Diagram (DFD Level 1)](figures/figure_4_4.png)
 
 *Figure 4.4: Detailed Data Flow Diagram (DFD Level 1)*
+
+</div>
 
 
 
@@ -456,9 +520,13 @@ UML Activity and Sequence diagrams modeled runtime control flow and conditional 
 
 
 
+<div align="center">
+
 ![Figure 4.5: Activity Diagram for Zero-Trust Authentication and MFA Intercept](figures/figure_4_5.png)
 
 *Figure 4.5: Activity Diagram for Zero-Trust Authentication and MFA Intercept*
+
+</div>
 
 
 
@@ -466,15 +534,23 @@ Figure 4.5: Activity Diagram for Zero-Trust Authentication and MFA Intercept
 
 
 
+<div align="center">
+
 ![Figure 4.6: Sequence Diagram for Emergency Lockdown and Session Eviction](figures/figure_4_6.png)
 
 *Figure 4.6: Sequence Diagram for Emergency Lockdown and Session Eviction*
+
+</div>
 
 
 
 Figure 4.6: Sequence Diagram for Emergency Lockdown and Session Eviction
 
-CHAPTER FIVE: SYSTEM DESIGN
+
+---
+<div style="page-break-after: always;"></div>
+
+# CHAPTER FIVE: SYSTEM DESIGN
 
 5.1 High-Level Defense-in-Depth Architecture
 The Secure Role-Based Identity and Access Management System was architected into five concentric Defense-in-Depth rings (Ring 0 through Ring 4), ensuring that compromising an outer layer did not expose inner corporate assets:
@@ -486,9 +562,13 @@ The Secure Role-Based Identity and Access Management System was architected into
 
 
 
+<div align="center">
+
 ![Figure 5.1: Multi-Layered Zero-Trust Defense-in-Depth Architecture](figures/figure_5_1.png)
 
 *Figure 5.1: Multi-Layered Zero-Trust Defense-in-Depth Architecture*
+
+</div>
 
 
 
@@ -510,9 +590,13 @@ Table 5.1: Database Schema Normalization Summary (UNF to 3NF)
 
 
 
+<div align="center">
+
 ![Figure 5.2: Entity-Relationship Diagram (ERD) in Third Normal Form (3NF)](figures/figure_5_2.png)
 
 *Figure 5.2: Entity-Relationship Diagram (ERD) in Third Normal Form (3NF)*
+
+</div>
 
 
 
@@ -567,9 +651,13 @@ The presentation tier was designed using Tailwind CSS to deliver high readabilit
 
 
 
+<div align="center">
+
 ![Figure 5.3: Primary Authentication Portal Interface Layout](figures/figure_5_3.png)
 
 *Figure 5.3: Primary Authentication Portal Interface Layout*
+
+</div>
 
 
 
@@ -577,9 +665,13 @@ Figure 5.3: Primary Authentication Portal Interface Layout
 
 
 
+<div align="center">
+
 ![Figure 5.4: Out-of-Band TOTP Verification Interface Layout](figures/figure_5_4.png)
 
 *Figure 5.4: Out-of-Band TOTP Verification Interface Layout*
+
+</div>
 
 
 
@@ -587,9 +679,13 @@ Figure 5.4: Out-of-Band TOTP Verification Interface Layout
 
 
 
+<div align="center">
+
 ![Figure 5.5: Enterprise IAM Security Operations Dashboard Layout](figures/figure_5_5.png)
 
 *Figure 5.5: Enterprise IAM Security Operations Dashboard Layout*
+
+</div>
 
 
 
@@ -600,7 +696,11 @@ Figure 5.5: Enterprise IAM Security Operations Dashboard Layout
 2. Bcrypt Key Derivation (Cost 12): Salts passwords with 128 random bits, executes 2^12 (4,096) Eksblowfish rounds, and validates using constant-time string comparison (password_verify and hash_equals).
 3. Behavioral Heuristic Risk Scoring Algorithm: Computes S = min(100, 20*x1 + 25*x2 + 30*x3 + 35*x4) across failed login velocity (x1), off-hour access between 22:00 and 05:00 (x2), IP subnet shifts (x3), and unauthorized tier probes (x4), locking non-admin accounts automatically when S >= 75.
 
-CHAPTER SIX: SYSTEM IMPLEMENTATION AND TESTING
+
+---
+<div style="page-break-after: always;"></div>
+
+# CHAPTER SIX: SYSTEM IMPLEMENTATION AND TESTING
 
 6.1 Tools Used for Coding and Testing
 The system was coded and tested using Visual Studio Code, XAMPP providing Apache 2.4.58 (mod_ssl, mod_rewrite, mod_headers), MariaDB 10.4.32, and PHP 8.2.12, OpenSSL 3.1.3 for X.509 certificate generation, DBeaver for schema inspection, Google Authenticator for live mobile TOTP verification, and a custom PHP verification harness (test_suite.php).
@@ -613,9 +713,13 @@ The system was coded and tested using Visual Studio Code, XAMPP providing Apache
 
 
 
+<div align="center">
+
 ![Figure 6.1: Architectural Integration of Core Application Subsystems](figures/figure_6_1.png)
 
 *Figure 6.1: Architectural Integration of Core Application Subsystems*
+
+</div>
 
 
 
@@ -652,7 +756,11 @@ Table 6.3: Comparative Evaluation of System Changeover Strategies
 | Pilot Deployment | Low | Moderate | Partially Viable: Tests single unit but delays cross-departmental RBAC validation. |
 | Phased Implementation | Low | High | Selected Optimal: Week 1 Admin/SOC; Week 2 Auditors; Week 3 Staff; Week 4 legacy shutdown. |
 
-CHAPTER SEVEN: LIMITATIONS, CONCLUSIONS AND RECOMMENDATIONS
+
+---
+<div style="page-break-after: always;"></div>
+
+# CHAPTER SEVEN: LIMITATIONS, CONCLUSIONS AND RECOMMENDATIONS
 
 7.1 Limitations of the Study
 - Time and Resource Constraints: Tight semester timelines prioritized core software TOTP authentication and heuristic risk scoring over physical hardware security key integration.
@@ -671,7 +779,11 @@ Empirical testing across a 7-point verification suite and OWASP Top 10 penetrati
 3. Automated SIEM Log Streaming: Implement automated Syslog / Common Event Format (CEF) log forwarding to external SIEM platforms such as Wazuh or Splunk.
 4. Self-Service Cryptographic Recovery Codes: Provide encrypted single-use backup recovery codes during MFA enrollment to streamline account recovery when mobile devices are lost.
 
-REFERENCES
+
+---
+<div style="page-break-after: always;"></div>
+
+# REFERENCES
 - ANSI/INCITS (2004) Information Technology - Role Based Access Control. ANSI/INCITS 359-2004. New York: American National Standards Institute.
 - Anderson, R. (2020) Security Engineering: A Guide to Building Dependable Distributed Systems. 3rd ed. Indianapolis: John Wiley & Sons.
 - Bell, D.E. and LaPadula, L.J. (1976) Secure Computer System: Unified Exposition and Multics Interpretation. Technical Report ESD-TR-75-306. Bedford: MITRE Corporation.
@@ -691,16 +803,24 @@ REFERENCES
 - Sandhu, R.S., Coyne, E.J., Feinstein, H.L. and Youman, C.E. (1996) 'Role-Based Access Control Models', IEEE Computer, 29(2), pp. 38-47.
 - Stallings, W. (2022) Cryptography and Network Security: Principles and Practice. 8th ed. Harlow: Pearson Education.
 
-APPENDICES
+
+---
+<div style="page-break-after: always;"></div>
+
+# APPENDICES
 
 Appendix A: Organizational Structure and IT Governance Hierarchy
 Starnet Technologies operated under an executive governance structure led by the Board of Directors and Chief Executive Officer (CEO). Information security and identity governance fell under the Chief Information Security Officer (CISO), overseeing the Security Operations Center (SOC) and Cybersecurity Engineering unit. System Administrators reported to the Chief Information Officer (CIO), while Compliance Auditors reported to the Chief Financial Officer (CFO).
 
 
 
+<div align="center">
+
 ![Figure A.1: Starnet Technologies Organizational and IT Governance Hierarchy](figures/figure_a_1.png)
 
 *Figure A.1: Starnet Technologies Organizational and IT Governance Hierarchy*
+
+</div>
 
 
 
@@ -727,9 +847,13 @@ Table B.1: Project Gantt Chart and Critical Path Task Dependencies
 
 
 
+<div align="center">
+
 ![Figure B.1: Project Activity Network Diagram Showing Critical Path](figures/figure_b_1.png)
 
 *Figure B.1: Project Activity Network Diagram Showing Critical Path*
+
+</div>
 
 
 

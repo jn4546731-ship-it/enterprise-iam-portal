@@ -1,9 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-Final Academic Documentation Compiler with Embedded Image Figures
+Final Academic Documentation Compiler with Embedded Image Figures & Two-Tier Page Numbers
 Mount Kenya University - School of Computing and Informatics
 Candidate: Gachanja John Njoroge (BIT202474648)
 Supervisor: Lecturer Ndinda
+Award: Bachelors in Information Technology (BIT)
+
+Features:
+- Two-Tier Academic Pagination:
+  * Section 1 (Preliminary Pages): Roman Lowercase (i, ii, iii, iv, v, vi, vii, viii)
+    with Title Page unnumbered via <w:titlePg/>.
+  * Section 2 (Main Body & Chapters 1–7, References, Appendices): Arabic (1, 2, 3, 4, ...)
+- All 15 Diagrams Embedded proportionally with DrawingML.
+- Margins: 4.0 cm Left (Binding), 2.5 cm Top/Right/Bottom.
+- Times New Roman, 1.5 Line Spacing throughout.
 """
 
 import os
@@ -37,23 +47,36 @@ def escape(text):
     return saxutils.escape(text)
 
 def get_full_document_text():
-    # Read the text provided by the user
     text_path = os.path.join(os.path.dirname(__file__), "mku_final_text.txt")
     with open(text_path, "r", encoding="utf-8") as f:
         return f.read()
 
-def build_markdown_with_images(raw_text):
+def build_markdown_with_images_and_pagination(raw_text):
     md_text = raw_text
+    # Replace diagram placeholders with markdown images
     for key, (filename, caption) in DIAGRAM_MAP.items():
         pattern = rf'\|\s*\[INSERT DIAGRAM HERE:\s*{re.escape(key)}[^\]]*\]\s*\|'
-        replacement = f"\n\n![{caption}](figures/{filename})\n\n*{caption}*\n\n"
+        replacement = f"\n\n<div align=\"center\">\n\n![{caption}](figures/{filename})\n\n*{caption}*\n\n</div>\n\n"
         md_text = re.sub(pattern, replacement, md_text, flags=re.IGNORECASE)
+    
+    # Ensure page-breaks before major chapters
+    page_break_headers = [
+        "DECLARATION", "DEDICATION", "ACKNOWLEDGEMENTS", "ABSTRACT",
+        "TABLE OF CONTENTS", "LIST OF TABLES", "LIST OF ABBREVIATIONS",
+        "CHAPTER ONE: INTRODUCTION", "CHAPTER TWO: LITERATURE REVIEW",
+        "CHAPTER THREE: METHODOLOGY", "CHAPTER FOUR: SYSTEM ANALYSIS AND REQUIREMENT MODELING",
+        "CHAPTER FIVE: SYSTEM DESIGN", "CHAPTER SIX: SYSTEM IMPLEMENTATION AND TESTING",
+        "CHAPTER SEVEN: LIMITATIONS, CONCLUSIONS AND RECOMMENDATIONS",
+        "REFERENCES", "APPENDICES"
+    ]
+    for h in page_break_headers:
+        md_text = md_text.replace(f"\n{h}\n", f"\n\n---\n<div style=\"page-break-after: always;\"></div>\n\n# {h}\n")
+        
     return md_text
 
-def build_docx_with_embedded_images(raw_text, output_path):
-    print("Building OpenXML DOCX with all 15 embedded diagram figures...")
+def build_docx_with_pagination_and_images(raw_text, output_path):
+    print("Compiling DOCX with two-tier page numbers (Roman & Arabic) and 15 figures...")
     
-    # 1. Content types
     content_types_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -61,15 +84,15 @@ def build_docx_with_embedded_images(raw_text, output_path):
   <Default Extension="png" ContentType="image/png"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+  <Override PartName="/word/footer_roman.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+  <Override PartName="/word/footer_arabic.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
 </Types>"""
 
-    # 2. Package rels
     rels_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
 </Relationships>"""
 
-    # 3. Styles (Times New Roman, 1.5 line spacing, 12pt body)
     styles_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:docDefaults>
@@ -89,10 +112,53 @@ def build_docx_with_embedded_images(raw_text, output_path):
   </w:docDefaults>
 </w:styles>"""
 
-    # Document relationships (for images)
-    doc_relationships = []
-    image_files_to_pack = {} # rel_id -> (filename, full_path)
+    # Footer 1: Roman Numerals for Preliminary Pages
+    footer_roman_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p>
+    <w:pPr>
+      <w:jc w:val="center"/>
+      <w:spacing w:before="120" w:after="0" w:line="240" w:lineRule="auto"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+        <w:sz w:val="20"/>
+        <w:szCs w:val="20"/>
+        <w:color w:val="475569"/>
+      </w:rPr>
+      <w:fldSimple w:instr="PAGE"/>
+    </w:r>
+  </w:p>
+</w:ftr>"""
+
+    # Footer 2: Arabic Numerals (1, 2, 3...) for Main Body
+    footer_arabic_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p>
+    <w:pPr>
+      <w:jc w:val="center"/>
+      <w:spacing w:before="120" w:after="0" w:line="240" w:lineRule="auto"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+        <w:sz w:val="22"/>
+        <w:szCs w:val="22"/>
+        <w:color w:val="1E293B"/>
+      </w:rPr>
+      <w:fldSimple w:instr="PAGE"/>
+    </w:r>
+  </w:p>
+</w:ftr>"""
+
+    # Relationships for images and footers
+    doc_relationships = [
+        """  <Relationship Id="rId_ftr_roman" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer_roman.xml"/>""",
+        """  <Relationship Id="rId_ftr_arabic" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer_arabic.xml"/>"""
+    ]
     
+    image_files_to_pack = {}
     rel_counter = 10
     diagram_rel_map = {}
     for key, (fname, caption) in DIAGRAM_MAP.items():
@@ -108,17 +174,58 @@ def build_docx_with_embedded_images(raw_text, output_path):
 {''.join(doc_relationships)}
 </Relationships>"""
 
-    # Process text into OpenXML body
+    # Separate into Preliminary Section and Main Body Section
     lines = raw_text.splitlines()
-    body_elements = []
+    
+    section1_elements = [] # Preliminary pages
+    section2_elements = [] # Main body
+    
+    current_section = 1 # 1 = prelim, 2 = main body
     
     in_table = False
     table_lines = []
     
+    # Page break triggers in preliminary section
+    prelim_breaks = ["DECLARATION", "DEDICATION", "ACKNOWLEDGEMENTS", "ABSTRACT", "TABLE OF CONTENTS", "LIST OF TABLES", "LIST OF ABBREVIATIONS"]
+    # Page break triggers in main body
+    body_breaks = [
+        "CHAPTER TWO: LITERATURE REVIEW",
+        "CHAPTER THREE: METHODOLOGY",
+        "CHAPTER FOUR: SYSTEM ANALYSIS AND REQUIREMENT MODELING",
+        "CHAPTER FIVE: SYSTEM DESIGN",
+        "CHAPTER SIX: SYSTEM IMPLEMENTATION AND TESTING",
+        "CHAPTER SEVEN: LIMITATIONS, CONCLUSIONS AND RECOMMENDATIONS",
+        "REFERENCES",
+        "APPENDICES",
+        "Appendix A:",
+        "Appendix B:",
+        "Appendix C:",
+        "Appendix D:",
+        "Appendix E:"
+    ]
+
     for line in lines:
         stripped = line.strip()
         
-        # Check if line is a diagram placeholder
+        # Check transition to Chapter One
+        if stripped == "CHAPTER ONE: INTRODUCTION":
+            if in_table:
+                in_table = False
+                section1_elements.append(render_table(table_lines))
+                table_lines = []
+            current_section = 2
+            
+        target_list = section1_elements if current_section == 1 else section2_elements
+        
+        # Add page breaks before distinct major chapters/sections
+        if current_section == 1:
+            if stripped in prelim_breaks:
+                target_list.append("""<w:p><w:r><w:br w:type="page"/></w:r></w:p>""")
+        elif current_section == 2:
+            if any(stripped.startswith(b) for b in body_breaks):
+                target_list.append("""<w:p><w:r><w:br w:type="page"/></w:r></w:p>""")
+
+        # Check diagram placeholder
         diag_match = None
         for key in DIAGRAM_MAP.keys():
             if f"[INSERT DIAGRAM HERE: {key}" in stripped or f"[INSERT DIAGRAM HERE:{key}" in stripped:
@@ -128,10 +235,10 @@ def build_docx_with_embedded_images(raw_text, output_path):
         if diag_match:
             if in_table:
                 in_table = False
-                body_elements.append(render_table(table_lines))
+                target_list.append(render_table(table_lines))
                 table_lines = []
             rel_id, fname, caption = diagram_rel_map[diag_match]
-            body_elements.append(render_embedded_image(rel_id, fname, caption))
+            target_list.append(render_embedded_image(rel_id, fname, caption))
             continue
             
         # Tables
@@ -142,30 +249,48 @@ def build_docx_with_embedded_images(raw_text, output_path):
         else:
             if in_table:
                 in_table = False
-                body_elements.append(render_table(table_lines))
+                target_list.append(render_table(table_lines))
                 table_lines = []
 
         if not stripped:
             continue
             
-        # Headings & Chapters
-        if stripped.startswith("CHAPTER ") or stripped.startswith("MOUNT KENYA UNIVERSITY") or stripped.startswith("DECLARATION") or stripped.startswith("DEDICATION") or stripped.startswith("ACKNOWLEDGEMENTS") or stripped.startswith("ABSTRACT") or stripped.startswith("TABLE OF CONTENTS") or stripped.startswith("LIST OF TABLES") or stripped.startswith("LIST OF FIGURES") or stripped.startswith("LIST OF ABBREVIATIONS") or stripped.startswith("REFERENCES") or stripped.startswith("APPENDICES"):
-            body_elements.append(render_heading(stripped, level=1))
+        # Headings
+        if stripped.startswith("CHAPTER ") or stripped.startswith("MOUNT KENYA UNIVERSITY") or stripped in prelim_breaks or stripped == "REFERENCES" or stripped == "APPENDICES":
+            target_list.append(render_heading(stripped, level=1))
         elif re.match(r'^\d+\.\d+\s+', stripped) or stripped.startswith("Appendix "):
-            body_elements.append(render_heading(stripped, level=2))
+            target_list.append(render_heading(stripped, level=2))
         elif re.match(r'^\d+\.\d+\.\d+\s+', stripped) or stripped.startswith("Table ") or stripped.startswith("Figure "):
-            body_elements.append(render_heading(stripped, level=3))
-        # Bullet list items
+            target_list.append(render_heading(stripped, level=3))
         elif stripped.startswith("- ") or stripped.startswith("* ") or re.match(r'^\d+\.\s+', stripped):
-            body_elements.append(render_list_item(stripped))
+            target_list.append(render_list_item(stripped))
         else:
-            body_elements.append(render_paragraph(stripped))
+            target_list.append(render_paragraph(stripped))
             
     if in_table and table_lines:
-        body_elements.append(render_table(table_lines))
+        if current_section == 1:
+            section1_elements.append(render_table(table_lines))
+        else:
+            section2_elements.append(render_table(table_lines))
 
-    # Margin specs: 4.0cm left (2268 dxa), 2.5cm top/right/bottom (1417 dxa)
-    sect_pr = """<w:sectPr>
+    # Section 1 Break Properties (Roman Lowercase: i, ii, iii... Title Page unnumbered)
+    sect1_pr = """<w:p>
+      <w:pPr>
+        <w:sectPr>
+          <w:footerReference w:type="default" r:id="rId_ftr_roman"/>
+          <w:titlePg/>
+          <w:pgNumType w:fmt="romanLowerCase" w:start="1"/>
+          <w:pgSz w:w="11906" w:h="16838"/>
+          <w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="2268" w:header="720" w:footer="720" w:gutter="0"/>
+          <w:cols w:space="720"/>
+        </w:sectPr>
+      </w:pPr>
+    </w:p>"""
+
+    # Section 2 Final Properties (Arabic: 1, 2, 3...)
+    sect2_pr = """<w:sectPr>
+      <w:footerReference w:type="default" r:id="rId_ftr_arabic"/>
+      <w:pgNumType w:fmt="decimal" w:start="1"/>
       <w:pgSz w:w="11906" w:h="16838"/>
       <w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="2268" w:header="720" w:footer="720" w:gutter="0"/>
       <w:cols w:space="720"/>
@@ -178,8 +303,10 @@ def build_docx_with_embedded_images(raw_text, output_path):
             xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"
             xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
   <w:body>
-    {''.join(body_elements)}
-    {sect_pr}
+    {''.join(section1_elements)}
+    {sect1_pr}
+    {''.join(section2_elements)}
+    {sect2_pr}
   </w:body>
 </w:document>"""
 
@@ -188,6 +315,8 @@ def build_docx_with_embedded_images(raw_text, output_path):
         docx.writestr('_rels/.rels', rels_xml)
         docx.writestr('word/_rels/document.xml.rels', doc_rels_xml)
         docx.writestr('word/styles.xml', styles_xml)
+        docx.writestr('word/footer_roman.xml', footer_roman_xml)
+        docx.writestr('word/footer_arabic.xml', footer_arabic_xml)
         docx.writestr('word/document.xml', doc_xml)
         
         # Pack images
@@ -199,9 +328,7 @@ def build_docx_with_embedded_images(raw_text, output_path):
                 print("Warning: Figure file not found:", fpath)
 
 def render_embedded_image(rel_id, fname, caption):
-    # Calculate scaled dimensions in EMUs (1 inch = 914400 EMUs)
-    # Target width = 5.6 inches = 5,120,640 EMUs
-    target_width_emu = 5120640
+    target_width_emu = 5120640 # ~5.6 inches wide
     img_path = os.path.join(FIGURES_DIR, fname)
     if os.path.exists(img_path):
         with Image.open(img_path) as im:
@@ -391,17 +518,17 @@ def render_table(table_lines):
 def compile_all():
     raw_text = get_full_document_text()
     
-    # 1. Output Markdown with Images
-    md_output = build_markdown_with_images(raw_text)
+    # 1. Output Markdown
+    md_output = build_markdown_with_images_and_pagination(raw_text)
     md_path = os.path.join(WORKSPACE_DIR, "FINAL_PROJECT_DOCUMENTATION.md")
     with open(md_path, "w", encoding="utf-8") as f:
         f.write(md_output)
     print("Markdown documentation written to:", md_path)
     
-    # 2. Output DOCX with Embedded Images
+    # 2. Output DOCX with Two-Tier Page Numbers and Embedded Images
     docx_path = os.path.join(WORKSPACE_DIR, "FINAL_PROJECT_DOCUMENTATION.docx")
-    build_docx_with_embedded_images(raw_text, docx_path)
-    print("Official DOCX with all 15 embedded figures written to:", docx_path)
+    build_docx_with_pagination_and_images(raw_text, docx_path)
+    print("Official DOCX with two-tier page numbers & embedded figures written to:", docx_path)
 
 if __name__ == "__main__":
     compile_all()
