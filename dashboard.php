@@ -1203,7 +1203,7 @@ function getAuditLogDisplayData($action_type, $action_description) {
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-mono text-slate-400 mb-1">Enterprise Email Address</label>
-                        <input type="email" name="new_email" placeholder="j.doe@organization.com" required class="w-full px-3 py-2 rounded bg-[#0d1117] border border-[#30363d] text-white text-xs focus:border-[#2f81f7] focus:outline-hidden">
+                        <input type="email" name="new_email" placeholder="j.doe@starnet.com" required class="w-full px-3 py-2 rounded bg-[#0d1117] border border-[#30363d] text-white text-xs focus:border-[#2f81f7] focus:outline-hidden">
                     </div>
                     <div>
                         <label class="block text-xs font-mono text-slate-400 mb-1">Initial Password</label>

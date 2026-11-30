@@ -13,3 +13,10 @@ Desktop.ini
 
 # Log files
 *.log
+
+# Generated workspaces (isolated from IAM portal)
+cloud_projects/
+dev_workspaces/
+vscode_bot_projects/
+bot_sandboxes/
+

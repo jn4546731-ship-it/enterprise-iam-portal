@@ -334,7 +334,7 @@ class AISentinel {
             $targetUid = (int) $u['user_id'];
             $targetEmail = $u['email'];
         } else {
-            $targetEmail = 'admin@organization.com';
+            $targetEmail = 'john.njoroge@starnet.com';
         }
 
         if ($scenario === 'brute_force') {

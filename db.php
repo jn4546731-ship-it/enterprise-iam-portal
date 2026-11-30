@@ -82,6 +82,6 @@ if ($col_check && $col_check->num_rows === 0) {
     @$conn->query("ALTER TABLE `users` ADD COLUMN `security_clearance` VARCHAR(20) NOT NULL DEFAULT 'Tier 1' AFTER `role`");
     
     // Elevate admin user to Tier 3
-    @$conn->query("UPDATE `users` SET `role` = 'Admin', `security_clearance` = 'Tier 3', `department` = 'Security Operations Center', `job_title` = 'Chief Information Security Officer (CISO)' WHERE `user_id` = 1 OR `email` = 'admin@organization.com'");
+    @$conn->query("UPDATE `users` SET `role` = 'Admin', `security_clearance` = 'Tier 3', `department` = 'Security Operations Center', `job_title` = 'Chief Information Security Officer (CISO)' WHERE `user_id` = 1 OR `email` = 'john.njoroge@starnet.com' OR `email` = 'admin@organization.com'");
 }
 
