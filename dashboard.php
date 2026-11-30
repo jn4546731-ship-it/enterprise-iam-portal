@@ -452,8 +452,28 @@ if ($recent_logs_query) {
 // Check for active enclave lockdown
 $lockdown_active = false;
 $other_users_query = $conn->query("SELECT COUNT(*) as c FROM users WHERE user_id != {$current_user_id} AND is_active = 0");
-if ($other_users_query && (int)$other_users_query->fetch_assoc()['c'] > 0 && (int)$other_users_query->fetch_assoc()['c'] === ($total_users - 1)) {
-    $lockdown_active = true;
+if ($other_users_query) {
+    $lock_row = $other_users_query->fetch_assoc();
+    $suspended_count = (int)($lock_row['c'] ?? 0);
+    $other_count = max(1, $total_users - 1);
+    // If any workforce accounts are suspended and match total other accounts
+    if ($suspended_count > 0 && $suspended_count >= $other_count) {
+        $lockdown_active = true;
+    }
+}
+
+// Role-tailored customized welcome guidance
+$role_welcome_desc = '';
+$role_welcome_badge = '';
+if (stripos($current_functional_role, 'Admin') !== false) {
+    $role_welcome_desc = 'Full administrative oversight active. You have unrestricted authorization across the enterprise directory, cryptographic vaults, and root infrastructure enclaves.';
+    $role_welcome_badge = 'CISO / Tier 3 Administrative Clearance';
+} elseif (stripos($current_functional_role, 'Auditor') !== false) {
+    $role_welcome_desc = 'Auditor compliance mode active. You are authorized to inspect Customer PII records and Corporate Financial ledgers. Production SSH root access remains locked.';
+    $role_welcome_badge = 'Compliance Auditor / Tier 2 Clearance';
+} else {
+    $role_welcome_desc = 'General Staff workspace access active. You have standard directory viewing rights. Privileged infrastructure vaults and root keys are restricted.';
+    $role_welcome_badge = 'General Workforce / Tier 1 Clearance';
 }
 
 // Format audit log events cleanly
@@ -730,6 +750,29 @@ function getAuditLogDisplayData($action_type, $action_description) {
                 <div class="mb-6"><?php echo $feedback_alert; ?></div>
             <?php endif; ?>
 
+            <!-- Customized User Welcome Banner (Tailored by Name & Role) -->
+            <?php if ($show_welcome_hud || !empty($_SESSION['welcome_banner_pending'])): ?>
+            <?php unset($_SESSION['welcome_banner_pending']); ?>
+            <div id="userWelcomeBanner" class="mb-6 p-4 rounded-xl bg-gradient-to-r from-[#161b22] via-[#1c2230] to-[#161b22] border border-[#2f81f7]/40 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-[#2f81f7]/15 border border-[#2f81f7]/30 flex items-center justify-center text-[#2f81f7] text-lg shrink-0 mt-0.5 sm:mt-0">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-sm font-bold text-white tracking-tight">Welcome, <?php echo htmlspecialchars($user_display_name); ?>!</h2>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#2f81f7]/20 text-[#2f81f7] border border-[#2f81f7]/30"><?php echo htmlspecialchars($role_welcome_badge); ?></span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><i class="fa-solid fa-shield-check text-[9px] mr-1"></i>Zero-Trust Attested</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1 max-w-3xl leading-relaxed"><?php echo htmlspecialchars($role_welcome_desc); ?></p>
+                    </div>
+                </div>
+                <button type="button" onclick="document.getElementById('userWelcomeBanner').style.display='none'" class="p-1.5 text-slate-400 hover:text-white rounded-md hover:bg-[#30363d] transition self-start sm:self-center" title="Dismiss greeting">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <?php endif; ?>
+
             <!-- 1. BREADCRUMB, MAIN HEADING & ACTION BUTTONS -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#30363d]">
                 <div>
@@ -765,6 +808,23 @@ function getAuditLogDisplayData($action_type, $action_description) {
                         <i class="fa-solid fa-user-shield text-xs text-[#2f81f7]"></i>
                         <span>Manage Roles</span>
                     </a>
+
+                    <!-- Emergency Lockdown Button -->
+                    <?php if ($lockdown_active): ?>
+                    <form method="POST" action="" class="inline-block" onsubmit="return confirm('Restore all workforce identities to Active status?');">
+                        <input type="hidden" name="csrf_token" value="<?php echo $csrf_token; ?>">
+                        <input type="hidden" name="action" value="lift_lockdown">
+                        <button type="submit" class="px-3.5 py-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-xs transition flex items-center gap-2 border border-emerald-500/40">
+                            <i class="fa-solid fa-lock-open text-xs"></i>
+                            <span>Lift Lockdown</span>
+                        </button>
+                    </form>
+                    <?php else: ?>
+                    <button type="button" onclick="document.getElementById('lockdownModal').classList.remove('hidden')" class="px-3.5 py-2 rounded-md bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition flex items-center gap-2 border border-red-500/40" title="Isolate and suspend all non-admin workforce accounts immediately">
+                        <i class="fa-solid fa-shield-virus text-xs"></i>
+                        <span>Emergency Lockdown</span>
+                    </button>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -1348,7 +1408,7 @@ function getAuditLogDisplayData($action_type, $action_description) {
     </div>
 
     <!-- ========================================================================= -->
-    <!-- MODAL 4: BIOMETRIC WELCOME HUD                                            -->
+    <!-- MODAL 4: PERSONALIZED BIOMETRIC WELCOME HUD                               -->
     <!-- ========================================================================= -->
     <div id="cyberWelcomeHUD" class="<?php echo $show_welcome_hud ? '' : 'hidden'; ?> fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-[#161b22] border border-[#30363d] rounded-xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 text-center relative">
@@ -1357,8 +1417,17 @@ function getAuditLogDisplayData($action_type, $action_description) {
             </div>
             
             <div class="space-y-1">
-                <h3 class="font-sans font-bold text-white text-lg">Session Authenticated</h3>
-                <p class="font-mono text-xs text-emerald-400 font-semibold">Zero-Trust Access Verified &bull; TLS 1.3 Active</p>
+                <h3 class="font-sans font-bold text-white text-xl">Welcome, <?php echo htmlspecialchars($user_display_name); ?>!</h3>
+                <p class="font-mono text-xs text-emerald-400 font-semibold">Zero-Trust Access Attested &bull; Session Authenticated</p>
+            </div>
+
+            <!-- Tailored Role & Access Scope Notice -->
+            <div class="p-3.5 rounded-lg bg-[#0d1117] border border-[#30363d] text-left text-xs text-slate-300 font-sans leading-relaxed">
+                <div class="flex items-center gap-2 mb-1">
+                    <i class="fa-solid fa-shield-check text-[#2f81f7] text-xs"></i>
+                    <strong class="text-white"><?php echo htmlspecialchars($role_welcome_badge); ?></strong>
+                </div>
+                <p class="text-slate-400 text-[11px] leading-relaxed"><?php echo htmlspecialchars($role_welcome_desc); ?></p>
             </div>
             
             <div class="grid grid-cols-2 gap-3 text-left font-mono text-xs">
@@ -1371,8 +1440,8 @@ function getAuditLogDisplayData($action_type, $action_description) {
                     <p class="text-[#2f81f7] font-medium"><?php echo htmlspecialchars($current_functional_role); ?></p>
                 </div>
                 <div class="bg-[#0d1117] p-2.5 rounded border border-[#30363d]">
-                    <span class="text-slate-500 text-[10px] uppercase">Clearance:</span>
-                    <p class="text-purple-400 font-medium"><?php echo htmlspecialchars($current_clearance); ?></p>
+                    <span class="text-slate-500 text-[10px] uppercase">Department:</span>
+                    <p class="text-slate-200 font-medium truncate"><?php echo htmlspecialchars($current_department); ?></p>
                 </div>
                 <div class="bg-[#0d1117] p-2.5 rounded border border-[#30363d]">
                     <span class="text-slate-500 text-[10px] uppercase">Enclave Host:</span>
@@ -1381,7 +1450,7 @@ function getAuditLogDisplayData($action_type, $action_description) {
             </div>
 
             <button onclick="dismissCyberWelcomeHUD()" class="w-full py-2.5 rounded bg-[#2f81f7] hover:bg-blue-600 text-white font-sans text-xs font-bold transition shadow">
-                Continue to Admin Console
+                Continue to Portal
             </button>
             <p id="welcomeHudTimer" class="font-mono text-[10px] text-slate-500">Entering console in 3s...</p>
         </div>

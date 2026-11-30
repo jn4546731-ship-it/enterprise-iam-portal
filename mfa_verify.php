@@ -35,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (verifyMfaToken($user['mfa_secret'], $entered_code)) {
         // MFA passed! Promote to full authenticated session
         $_SESSION['user_id'] = $pending_user_id;
+        $_SESSION['fresh_login'] = true;
         unset($_SESSION['pending_user_id']); 
         
         // Audit Log for successful MFA

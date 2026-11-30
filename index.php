@@ -59,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 // No MFA configured, grant session and record audit
                 $_SESSION['user_id'] = $user['user_id'];
+                $_SESSION['fresh_login'] = true;
                 
                 $action_type = "LOGIN";
                 $action_desc = "User authenticated successfully (Standard)";
