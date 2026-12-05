@@ -13,52 +13,61 @@
 
 :root {
   /* ==========================================================================
-     Obsidian Cipher — Design Tokens (Google Stitch IAM Standard)
+     Modern Enterprise Slate & Indigo — Design Tokens (Dark Mode Variables)
      ========================================================================== */
-  --color-canvas: #0f131c;
-  --color-surface: #0f131c;
-  --color-surface-dim: #0f131c;
-  --color-surface-bright: #353942;
-  --color-surface-container-lowest: #0a0e16;
-  --color-surface-container-low: #181c24;
-  --color-surface-container: #1c2028;
-  --color-surface-container-high: #262a33;
-  --color-surface-container-highest: #31353e;
+  --color-canvas: #0B0F19;
+  --color-surface: #111827;
+  --color-surface-dim: #0B0F19;
+  --color-surface-bright: #1E293B;
+  --color-surface-nested: #0B0F19;
+  --color-surface-elevated: #1E293B;
+  --color-surface-container-lowest: #0B0F19;
+  --color-surface-container-low: #111827;
+  --color-surface-container: #111827;
+  --color-surface-container-high: #1E293B;
+  --color-surface-container-highest: #1E293B;
 
   /* Typography Colors */
-  --color-text-primary: #f0f6fc;
-  --color-text-secondary: #8b949e;
-  --color-text-muted: #6e7681;
-  --color-on-surface: #dfe2ee;
-  --color-on-surface-variant: #bdc8d1;
-  --color-outline: #87929a;
-  --color-outline-variant: #3e484f;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-on-surface: #F8FAFC;
+  --color-on-surface-variant: #94A3B8;
+  --color-outline: #334155;
+  --color-outline-variant: #1E293B;
 
-  /* Primary Brand Accent (Electric Cyan) */
-  --color-primary: #8ed5ff;
-  --color-primary-container: #38bdf8;
-  --color-on-primary: #00354a;
-  --color-on-primary-container: #004965;
+  /* Primary Brand Accent (Vibrant Blue in Dark / Royal Blue in Light) */
+  --color-primary: #3B82F6;
+  --color-primary-container: #2563EB;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-container: #FFFFFF;
 
   /* Secondary Accent (Emerald Trust) */
-  --color-secondary: #4edea3;
-  --color-secondary-container: #00a572;
-  --color-on-secondary: #003824;
+  --color-secondary: #34D399;
+  --color-secondary-container: #059669;
+  --color-on-secondary: #022C22;
 
   /* Tertiary Accent (Amber Warning) */
-  --color-tertiary: #ffc174;
-  --color-tertiary-container: #f59e0b;
-  --color-on-tertiary: #472a00;
+  --color-tertiary: #FBBF24;
+  --color-tertiary-container: #D97706;
+  --color-on-tertiary: #451A03;
+
+  /* Status Semantics */
+  --color-status-success-text: #34D399;
+  --color-status-warning-text: #FBBF24;
+  --color-status-critical-bg: rgba(127, 29, 29, 0.35);
+  --color-status-critical-border: #991B1B;
+  --color-status-critical-text: #F87171;
 
   /* Critical Crimson Alert */
-  --color-error: #ffb4ab;
-  --color-error-container: #93000a;
-  --color-on-error: #690005;
+  --color-error: #F87171;
+  --color-error-container: #991B1B;
+  --color-on-error: #FFFFFF;
 
   /* Structural Borders */
-  --border-subtle: 1px solid #1e293b;
+  --border-subtle: 1px solid #1E293B;
   --border-hover: 1px solid #334155;
-  --border-active: 1px solid #38bdf8;
+  --border-active: 1px solid #3B82F6;
 
   /* Typography Stacks */
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -258,8 +267,7 @@ button[type="submit"].cyber-btn:hover,
 
 /* Destructive / Killswitch Actions */
 .btn-destructive,
-.cyber-btn-danger,
-.bg-red-500\/10 {
+.cyber-btn-danger {
     background-color: var(--color-status-critical-bg) !important;
     border: 1px solid var(--color-status-critical-border) !important;
     color: var(--color-status-critical-text) !important;
@@ -270,8 +278,30 @@ button[type="submit"].cyber-btn:hover,
 
 .btn-destructive:hover,
 .cyber-btn-danger:hover {
-    background-color: #ef4444 !important;
-    color: #ffffff !important;
+    background-color: #DC2626 !important;
+    border-color: #DC2626 !important;
+    color: #FFFFFF !important;
+}
+
+/* Soft-Tinted Destructive Emergency Lockdown Action */
+.btn-emergency-lockdown {
+    background-color: #FEF2F2 !important;
+    color: #B91C1C !important;
+    border: 1px solid #FECACA !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+html.dark .btn-emergency-lockdown {
+    background-color: rgba(69, 10, 10, 0.5) !important;
+    color: #F87171 !important;
+    border: 1px solid #991B1B !important;
+}
+
+.btn-emergency-lockdown:hover,
+html.dark .btn-emergency-lockdown:hover {
+    background-color: #DC2626 !important;
+    color: #FFFFFF !important;
+    border-color: #DC2626 !important;
 }
 
 /* ==========================================================================
@@ -337,15 +367,15 @@ input[type="email"]:focus,
 input[type="password"]:focus,
 select:focus,
 textarea:focus {
-    background-color: #0d111a !important;
-    border-color: #38bdf8 !important;
-    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25) !important;
+    background-color: #0B0F19 !important;
+    border-color: #3B82F6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25) !important;
     outline: none !important;
 }
 
 select option {
     background-color: var(--color-surface-elevated) !important;
-    color: #ffffff !important;
+    color: #F8FAFC !important;
 }
 
 /* ==========================================================================
@@ -359,7 +389,7 @@ table {
 
 thead {
     background-color: var(--color-surface-nested) !important;
-    border-bottom: 1px solid #1c2233 !important;
+    border-bottom: 1px solid #1E293B !important;
 }
 
 thead th {
@@ -370,23 +400,23 @@ thead th {
     text-transform: uppercase !important;
     font-weight: 600 !important;
     padding: 12px 16px !important;
-    border-bottom: 1px solid #1c2233 !important;
+    border-bottom: 1px solid #1E293B !important;
 }
 
 tbody tr {
     background-color: var(--color-surface) !important;
-    border-bottom: 1px solid #1c2233 !important;
+    border-bottom: 1px solid #1E293B !important;
     transition: background-color 0.1s ease;
 }
 
 tbody tr:hover {
-    background-color: var(--color-surface-elevated) !important;
+    background-color: rgba(30, 41, 59, 0.5) !important;
 }
 
 tbody td {
     padding: 14px 16px !important;
     font-size: 0.875rem !important;
-    border-bottom: 1px solid #1c2233 !important;
+    border-bottom: 1px solid #1E293B !important;
     vertical-align: middle !important;
 }
 
@@ -404,7 +434,7 @@ tbody td {
 }
 
 .badge-breach,
-.text-red-400 {
+.text-red-400:not(.btn-emergency-lockdown) {
     color: var(--color-status-critical-text) !important;
 }
 
@@ -417,14 +447,14 @@ tbody td {
 /* ==========================================================================
    Navigation & Chrome
    ========================================================================== */
-nav {
-    background-color: #0c101a !important;
-    border-bottom: 1px solid #1c2233 !important;
+nav:not(aside nav) {
+    background-color: #111827 !important;
+    border-bottom: 1px solid #1E293B !important;
 }
 
 aside {
-    background-color: #0c101a !important;
-    border-right: 1px solid #1c2233 !important;
+    background-color: #111827 !important;
+    border-right: 1px solid #1E293B !important;
 }
 
 /* Sidebar navigation item states */
@@ -433,24 +463,49 @@ aside {
     font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.06em !important;
-    color: #64748b !important;
+    color: #64748B !important;
     padding: 0.75rem 0.75rem 0.35rem 0.75rem !important;
 }
 
 .nav-item-active {
-    background-color: rgba(56, 189, 248, 0.08) !important;
-    color: #38bdf8 !important;
+    background-color: rgba(59, 130, 246, 0.12) !important;
+    color: #3B82F6 !important;
     font-weight: 600 !important;
-    border-left: 2px solid #38bdf8 !important;
+    border-left: 2px solid #3B82F6 !important;
+}
+
+.nav-item-active-pill {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #2563EB !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.07), 0 1px 2px -1px rgba(15, 23, 42, 0.05) !important;
+}
+
+.nav-item-active-pill i,
+.nav-item-active-pill span {
+    color: #2563EB !important;
+}
+
+html.dark .nav-item-active-pill {
+    background-color: #1E293B !important;
+    border: 1px solid #334155 !important;
+    color: #3B82F6 !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark .nav-item-active-pill i,
+html.dark .nav-item-active-pill span {
+    color: #3B82F6 !important;
 }
 
 .nav-item-inactive {
-    color: #94a3b8 !important;
+    color: #94A3B8 !important;
 }
 
 .nav-item-inactive:hover {
     background-color: rgba(255, 255, 255, 0.04) !important;
-    color: #ffffff !important;
+    color: #F8FAFC !important;
 }
 
 /* Borders Overrides */
@@ -464,18 +519,18 @@ aside {
 .border-purple-500\/25,
 .border-emerald-500\/30,
 .border-blue-500\/30 {
-    border-color: #1c2233 !important;
+    border-color: #1E293B !important;
 }
 
 .border-slate-700 {
-    border-color: #2d3748 !important;
+    border-color: #334155 !important;
 }
 
 /* Typography Hierarchy */
-.text-slate-200 { color: #f1f5f9 !important; }
-.text-slate-300 { color: #e2e8f0 !important; }
-.text-slate-400 { color: #94a3b8 !important; }
-.text-slate-500 { color: #64748b !important; }
+.text-slate-200 { color: #F1F5F9 !important; }
+.text-slate-300 { color: #E2E8F0 !important; }
+.text-slate-400 { color: #94A3B8 !important; }
+.text-slate-500 { color: #64748B !important; }
 .text-slate-600 { color: #475569 !important; }
 
 /* Custom Scrollbars */
@@ -513,19 +568,19 @@ html.light, body.light {
     --color-on-surface: #0f172a !important;
     --color-on-surface-variant: #475569 !important;
 
-    --border-subtle: 1px solid #e2e8f0 !important;
-    --border-hover: 1px solid #cbd5e1 !important;
-    --border-active: 1px solid #0284c7 !important;
+    --border-subtle: 1px solid #E2E8F0 !important;
+    --border-hover: 1px solid #CBD5E1 !important;
+    --border-active: 1px solid #2563EB !important;
 
-    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.04) !important;
-    --shadow-elevated: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04) !important;
+    --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.04) !important;
+    --shadow-elevated: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04) !important;
     color-scheme: light !important;
 }
 
 html.light body,
 body.light {
-    background-color: #f8fafc !important;
-    color: #0f172a !important;
+    background-color: #F8FAFC !important;
+    color: #0F172A !important;
 }
 
 /* Hide canvas particle overlay in light mode */
@@ -537,7 +592,7 @@ body.light #cyberBackgroundCanvas {
 html.light .cyber-bg,
 html.light .bg-\[\#0a0e16\],
 html.light .bg-\[\#090d16\] {
-    background-color: #f8fafc !important;
+    background-color: #F8FAFC !important;
 }
 
 html.light .cyber-grid-overlay {
@@ -545,44 +600,44 @@ html.light .cyber-grid-overlay {
 }
 
 /* Top Navigation Bar */
-html.light nav,
+html.light nav:not(aside nav),
 html.light header {
-    background-color: #ffffff !important;
-    border-bottom: 1px solid #e2e8f0 !important;
-    color: #0f172a !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
 }
 
-html.light nav .text-white {
-    color: #0f172a !important;
+html.light nav:not(aside nav) .text-white {
+    color: #0F172A !important;
 }
 
-html.light nav .text-slate-400 {
-    color: #64748b !important;
+html.light nav:not(aside nav) .text-slate-400 {
+    color: #64748B !important;
 }
 
 /* Center Scope & Status Pills */
 html.light nav .bg-slate-900,
 html.light nav .bg-slate-900\/90 {
-    background-color: #f1f5f9 !important;
-    border: 1px solid #e2e8f0 !important;
+    background-color: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
     color: #334155 !important;
 }
 
 html.light #themeToggleBtn {
-    background-color: #f1f5f9 !important;
-    border: 1px solid #cbd5e1 !important;
-    color: #1e293b !important;
+    background-color: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
 }
 
 html.light #themeToggleBtn:hover {
-    background-color: #e2e8f0 !important;
+    background-color: #F1F5F9 !important;
 }
 
 /* Sidebar Navigation */
 html.light aside {
-    background-color: #ffffff !important;
-    border-right: 1px solid #e2e8f0 !important;
+    background-color: #FFFFFF !important;
+    border-right: 1px solid #E2E8F0 !important;
 }
 
 html.light aside .text-slate-500 {
@@ -670,7 +725,7 @@ html.light .text-on-surface-variant {
 }
 
 html.light .text-primary {
-    color: #0284c7 !important;
+    color: #2563EB !important;
 }
 
 html.light .text-secondary {
@@ -796,25 +851,25 @@ html.light #cyberWelcomeHUD > div {
 }
 
 html.light #roleModalEmail {
-    background-color: #f8fafc !important;
-    border-color: #e2e8f0 !important;
-    color: #0284c7 !important;
+    background-color: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+    color: #2563EB !important;
 }
 
 /* Authentication pages in Light Mode */
 html.light body.bg-\[\#090d16\] {
-    background-color: #f8fafc !important;
+    background-color: #F8FAFC !important;
 }
 
 html.light header.bg-\[\#0c101a\]\/90 {
-    background-color: #ffffff !important;
-    border-color: #e2e8f0 !important;
+    background-color: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
 }
 
 html.light .bg-\[\#10141f\] {
-    background-color: #ffffff !important;
-    border-color: #e2e8f0 !important;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08) !important;
+    background-color: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* High-Contrast Headings and Text */
@@ -822,15 +877,28 @@ html.light h1,
 html.light h2,
 html.light h3,
 html.light h4 {
-    color: #0f172a !important;
+    color: #0F172A !important;
 }
 
-html.light .text-white {
-    color: #0f172a !important;
+html.light .text-white:not(.bg-\[\#2563EB\]):not(.bg-blue-600):not(.bg-red-600):not(.bg-emerald-600):not(.bg-\[\#0F172A\]):not(.btn-solid) {
+    color: #0F172A !important;
+}
+
+html.light .bg-\[\#2563EB\],
+html.light .bg-\[\#2563EB\] *,
+html.light .bg-blue-600,
+html.light .bg-blue-600 *,
+html.light .bg-red-600,
+html.light .bg-red-600 *,
+html.light .bg-emerald-600,
+html.light .bg-emerald-600 *,
+html.light .bg-\[\#0F172A\],
+html.light .bg-\[\#0F172A\] * {
+    color: #FFFFFF !important;
 }
 
 html.light .text-slate-200 {
-    color: #1e293b !important;
+    color: #1E293B !important;
 }
 
 html.light .text-slate-300 {
@@ -838,11 +906,11 @@ html.light .text-slate-300 {
 }
 
 html.light .text-slate-400 {
-    color: #475569 !important;
+    color: #64748B !important;
 }
 
 html.light .text-slate-500 {
-    color: #64748b !important;
+    color: #64748B !important;
 }
 
 html.light .text-slate-600 {
@@ -913,9 +981,25 @@ html.light .bg-purple-500\/20 {
 html.light .bg-red-500\/10,
 html.light .bg-red-500\/15,
 html.light .bg-red-500\/20 {
-    background-color: #fee2e2 !important;
-    border-color: #fecaca !important;
-    color: #991b1b !important;
+    background-color: #FEF2F2 !important;
+    border-color: #FECACA !important;
+    color: #B91C1C !important;
+}
+
+html.light .bg-indigo-500\/10,
+html.light .bg-indigo-500\/15,
+html.light .bg-indigo-500\/20 {
+    background-color: #EEF2FF !important;
+    border-color: #C7D2FE !important;
+    color: #4338CA !important;
+}
+
+html.light .bg-slate-500\/10,
+html.light .bg-slate-500\/15,
+html.light .bg-slate-500\/20 {
+    background-color: #F1F5F9 !important;
+    border-color: #E2E8F0 !important;
+    color: #475569 !important;
 }
 
 /* 4 Fleet Telemetry KPI Cards in Light Mode */
@@ -972,28 +1056,29 @@ html.light .table-header-bar p {
 }
 
 html.light thead {
-    background-color: #f1f5f9 !important;
-    border-bottom: 1px solid #cbd5e1 !important;
+    background-color: #F8FAFC !important;
+    border-bottom: 1px solid #E2E8F0 !important;
 }
 
 html.light thead th {
-    color: #334155 !important;
-    font-weight: 700 !important;
-    background-color: #f1f5f9 !important;
+    color: #64748B !important;
+    font-weight: 600 !important;
+    background-color: #F8FAFC !important;
+    border-bottom: 1px solid #E2E8F0 !important;
 }
 
 html.light tbody tr {
-    background-color: #ffffff !important;
-    border-bottom: 1px solid #f1f5f9 !important;
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E2E8F0 !important;
 }
 
 html.light tbody tr:hover {
-    background-color: #f8fafc !important;
+    background-color: #F8FAFC !important;
 }
 
 html.light tbody td {
-    color: #0f172a !important;
-    border-bottom: 1px solid #e2e8f0 !important;
+    color: #0F172A !important;
+    border-bottom: 1px solid #E2E8F0 !important;
 }
 
 /* Action Buttons in Light Mode */
@@ -1085,25 +1170,25 @@ html.light input[type="password"],
 html.light select,
 html.light textarea,
 html.light .cyber-input {
-    background-color: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    color: #0f172a !important;
+    background-color: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
 }
 
 html.light .totp-code-input,
 html.light input[name="mfa_code"] {
-    color: #0f172a !important;
-    background-color: #f8fafc !important;
-    border-color: #cbd5e1 !important;
-    caret-color: #0284c7 !important;
+    color: #0F172A !important;
+    background-color: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+    caret-color: #2563EB !important;
 }
 
 html.light input:focus,
 html.light select:focus,
 html.light .cyber-input:focus {
-    background-color: #ffffff !important;
-    border-color: #0284c7 !important;
-    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15) !important;
+    background-color: #FFFFFF !important;
+    border-color: #2563EB !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
 }
 
 html.light select option {

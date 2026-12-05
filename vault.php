@@ -151,22 +151,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['vault_action'])) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark light">
+    <meta name="color-scheme" content="light dark">
     <title>Access Policies &amp; Protected Resources &mdash; Enterprise IAM</title>
-    <!-- Immediate Theme Application -->
+    <!-- Immediate Theme Application (Light Mode Default + Dark Mode Support) -->
     <script>
         (function() {
-            const savedTheme = localStorage.getItem('iam_theme') || 'dark';
-            if (savedTheme === 'light') {
-                document.documentElement.classList.remove('dark');
-                document.documentElement.classList.add('light');
-            } else {
+            const savedTheme = localStorage.getItem('iam_theme') || 'light';
+            if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
                 document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
             }
         })();
     </script>
@@ -250,9 +250,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['vault_action'])) {
                 </a>
 
                 <!-- Access Policies (Active Page) -->
-                <a href="vault.php" class="flex items-center gap-2.5 px-3 py-2 rounded-md bg-[#21262d] border border-[#30363d] text-white shadow-xs font-medium">
-                    <i class="fa-solid fa-lock text-sm text-[#2f81f7] w-4 text-center"></i>
-                    <span>Access Policies</span>
+                <a href="vault.php" class="nav-item-active-pill flex items-center gap-2.5 px-3 py-2 rounded-md bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-[#2563EB] dark:text-[#3B82F6] shadow-xs font-semibold transition-colors">
+                    <i class="fa-solid fa-lock text-sm text-[#2563EB] dark:text-[#3B82F6] w-4 text-center"></i>
+                    <span class="text-[#2563EB] dark:text-[#3B82F6]">Access Policies</span>
                 </a>
 
                 <a href="audit_report.php" class="flex items-center gap-2.5 px-3 py-2 rounded-md text-slate-400 hover:bg-[#21262d] hover:text-white transition-colors">
@@ -948,14 +948,14 @@ K2Cg123456789ABCDEFGHAAAAAtzc2gtZWQyNTUxOQAAACCE0K/X92Z/lWjRjFj3Jq9N7o
             const icon = document.getElementById('themeToggleIcon');
             if (!icon) return;
             if (theme === 'light') {
-                icon.className = 'fa-solid fa-moon text-xs text-indigo-400';
+                icon.className = 'fa-solid fa-moon text-xs text-slate-600';
             } else {
                 icon.className = 'fa-solid fa-sun text-xs text-amber-400';
             }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const currentTheme = localStorage.getItem('iam_theme') || 'dark';
+            const currentTheme = localStorage.getItem('iam_theme') || 'light';
             updateThemeIcon(currentTheme);
         });
     </script>
